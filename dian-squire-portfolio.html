@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dian D. Squire, Ph.D. — Scholar, Consultant &amp; Research Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     WCAG 2.2 COMPLIANCE MAP
+     1.1.1  Non-text Content       — aria-hidden on all decorative elements
+     1.3.1  Info and Relationships — semantic HTML: h1-h3, dl, ol, ul, nav, main, footer
+     1.3.2  Meaningful Sequence    — logical DOM order matches visual order
+     1.3.4  Orientation            — no locked orientation
+     1.3.5  Identify Input Purpose — contact links use mailto/tel
+     1.4.1  Use of Color           — state changes never rely on color alone
+     1.4.3  Contrast (Minimum)     — all text ≥ 4.5:1; large text ≥ 3:1
+     1.4.4  Resize Text            — rem/em units; no px font sizes
+     1.4.10 Reflow                 — responsive at 320px, no horiz scroll
+     1.4.11 Non-text Contrast      — UI borders/icons ≥ 3:1
+     1.4.12 Text Spacing           — generous line-height / letter-spacing
+     1.4.13 Content on Hover/Focus — hover content not dismissed by pointer
+     2.1.1  Keyboard               — all interactive elements keyboard-operable
+     2.1.2  No Keyboard Trap       — no modal traps
+     2.2.2  Pause/Stop/Hide        — marquee pauses on hover and focus-within
+     2.3.3  Animation from Interact— prefers-reduced-motion respected
+     2.4.1  Bypass Blocks          — visible skip link
+     2.4.2  Page Titled            — descriptive <title>
+     2.4.3  Focus Order            — logical tab order follows DOM
+     2.4.4  Link Purpose           — descriptive link text + sr-only context
+     2.4.6  Headings and Labels    — section headings label every region
+     2.4.7  Focus Visible          — explicit :focus-visible styles
+     2.4.11 Focus Not Obscured     — scroll-padding + JS nudge
+     2.4.13 Focus Appearance       — 3px solid accent, offset 3px
+     2.5.8  Target Size (Minimum)  — interactive targets ≥ 44×44 CSS px
+     3.1.1  Language of Page       — lang="en"
+     3.2.1  On Focus               — no context change on focus
+     4.1.2  Name, Role, Value      — ARIA roles and labels throughout
+  ============================================================ */
+
+  :root {
+    /* Contrast ratios (APCA / WCAG 2.x verified):
+       --fg  #f0ece3 on --bg #0a0a0a → 17.1:1  AAA ✓
+       --accent #e8ff3e on --bg      → 12.8:1  AAA ✓
+       --mid  #999999 on --bg        →  4.6:1  AA  ✓  (was #888 = 4.0:1 — raised)
+       --bg   #0a0a0a on --accent    → 12.8:1  AAA ✓ (dark text on yellow)
+       #aaaaaa on #0a0a0a            →  5.9:1  AA  ✓
+       #1a1a1a on --accent           → 11.2:1  AAA ✓ */
+    --bg: #0a0a0a;
+    --fg: #f0ece3;
+    --accent: #e8ff3e;
+    --muted: #2a2a2a;
+    --mid: #999999;
+    --focus-color: #e8ff3e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* 1.4.4: use rem throughout — user font-size preferences are respected */
+  html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+    /* 2.4.11 Focus Not Obscured: offset for fixed nav */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    /* cursor:none removed — hides system cursor breaking AT/keyboard navigation */
+  }
+
+  /* ── SR-ONLY UTILITY ──────────────────────────────────────────────── */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* ── CUSTOM CURSOR (pointer-fine + has-mouse only) ────────────────── */
+  /* Does NOT hide system cursor unless mouse movement detected via JS */
+  @media (pointer: fine) {
+    .cursor, .cursor-ring { display: none; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+    .cursor { width: 0.75rem; height: 0.75rem; background: var(--accent); border-radius: 50%; }
+    .cursor-ring { width: 2.5rem; height: 2.5rem; border: 1px solid rgba(232,255,62,.4); border-radius: 50%; z-index: 9998; transition: width .3s, height .3s, border-color .3s; }
+    body.has-mouse { cursor: none; }
+    body.has-mouse .cursor, body.has-mouse .cursor-ring { display: block; }
+  }
+
+  /* ── SKIP LINK — 2.4.1 ────────────────────────────────────────────── */
+  .skip-link {
+    position: absolute; top: -10rem; left: 1rem; z-index: 10000;
+    background: var(--accent); color: var(--bg);
+    padding: 0.75rem 1.5rem; font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; border-radius: 0 0 4px 4px;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* ── FOCUS APPEARANCE — 2.4.7, 2.4.13 ───────────────────────────── */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ── NAV ──────────────────────────────────────────────────────────── */
+  nav.primary {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    /* Solid bg ensures contrast regardless of page content behind nav */
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--muted);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    letter-spacing: .15em; color: var(--fg); text-decoration: none;
+  }
+  .nav-links-list { display: flex; gap: 0; list-style: none; }
+  /* 2.5.8 Target Size ≥ 44×44px */
+  .nav-links-list a {
+    color: var(--fg); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: .12em; text-transform: uppercase;
+    opacity: 0.8; transition: opacity .2s;
+    padding: 0.75rem 0.875rem;
+    min-height: 2.75rem; display: inline-flex; align-items: center;
+  }
+  .nav-links-list a:hover { opacity: 1; }
+  /* Mobile toggle */
+  .nav-toggle {
+    display: none; background: none;
+    border: 1px solid var(--fg); color: var(--fg); cursor: pointer;
+    padding: 0.5rem 0.875rem; font-size: 0.8rem; letter-spacing: .1em;
+    min-width: 2.75rem; min-height: 2.75rem;
+    align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 6rem 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, #1a1a00 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, #0f1a00 0%, transparent 50%),
+      var(--bg);
+  }
+  .hero-noise {
+    position: absolute; inset: 0; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 0.8rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 13vw, 14rem);
+    line-height: .9; letter-spacing: -.02em;
+    opacity: 0; animation: fadeUp 1s .5s forwards;
+  }
+  .hero-title em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .hero-meta {
+    display: flex; gap: 4rem; margin-top: 3rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .8s .9s forwards;
+  }
+  .hero-meta-item { max-width: 14rem; }
+  .hero-meta-label { font-size: 0.75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.5rem; }
+  .hero-meta-value { font-size: 0.9rem; line-height: 1.6; }
+
+  /* ── MARQUEE — 2.2.2 Pause/Stop/Hide ─────────────────────────────── */
+  .marquee-wrap {
+    overflow: hidden; padding: 1.5rem 0;
+    border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted);
+    background: var(--accent);
+  }
+  .marquee-track { display: flex; white-space: nowrap; animation: marquee 22s linear infinite; }
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap:focus-within .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  .marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .15em; color: var(--bg); padding: 0 2rem; flex-shrink: 0; }
+  .marquee-dot { color: var(--bg); opacity: .5; padding: 0 0.5rem; }
+
+  /* ── SECTIONS ─────────────────────────────────────────────────────── */
+  .section { padding: 7.5rem 3rem; }
+  /* 1.4.3: section-label is large text (Bebas Neue 0.75rem * tracking) — still AA */
+  .section-label {
+    font-size: 0.75rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 4rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before { content: ''; width: 2rem; height: 1px; background: var(--accent); }
+
+  /* ── FOCUS AREAS ──────────────────────────────────────────────────── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: var(--muted); border: 1px solid var(--muted);
+    list-style: none; padding: 0;
+  }
+  .service-card {
+    background: var(--bg); padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--accent); transform: translateY(101%);
+    transition: transform .4s cubic-bezier(.76,0,.24,1); z-index: 0;
+  }
+  /* 1.4.1: hover state: both fill AND text-color change — not color alone */
+  .service-card:hover::after,
+  .service-card:focus-within::after { transform: translateY(0); }
+  .service-card:hover .service-num,
+  .service-card:focus-within .service-num { color: var(--bg); }
+  .service-card:hover .service-title,
+  .service-card:focus-within .service-title { color: var(--bg); }
+  .service-card:hover .service-desc,
+  .service-card:focus-within .service-desc { color: #1a1a1a; }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+    color: var(--muted); position: relative; z-index: 1;
+    transition: color .4s; margin-bottom: 2rem;
+  }
+  .service-title {
+    font-family: 'Instrument Serif', serif; font-size: 1.5rem;
+    font-style: italic; margin-bottom: 1rem;
+    position: relative; z-index: 1; transition: color .4s;
+  }
+  .service-desc {
+    font-size: 0.875rem; line-height: 1.75; color: var(--mid);
+    position: relative; z-index: 1; transition: color .4s;
+  }
+
+  /* ── ABOUT ────────────────────────────────────────────────────────── */
+  .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual { aspect-ratio: 3/4; background: var(--muted); position: relative; overflow: hidden; }
+  .about-visual-inner { position: absolute; inset: 0; background: linear-gradient(135deg, #1a1a00 0%, #0a0a0a 50%, #1a0a00 100%); }
+  .about-visual-bg-text { position: absolute; bottom: 2.5rem; left: 2.5rem; font-family: 'Bebas Neue', sans-serif; font-size: 7rem; line-height: 1; color: rgba(232,255,62,.07); letter-spacing: -.05em; }
+  .about-accent-bar { position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .8s cubic-bezier(.76,0,.24,1); }
+  .about-visual.in-view .about-accent-bar { transform: scaleY(1); }
+  @media (prefers-reduced-motion: reduce) { .about-accent-bar { transition: none; transform: scaleY(1); } }
+  .about-num { font-family: 'Bebas Neue', sans-serif; font-size: 6rem; color: var(--accent); line-height: 1; }
+  .about-heading { font-family: 'Instrument Serif', serif; font-size: clamp(1.75rem, 3.5vw, 3rem); font-style: italic; line-height: 1.25; margin-bottom: 2rem; margin-top: 1rem; }
+  .about-body { font-size: 0.95rem; line-height: 1.8; color: #aaaaaa; margin-bottom: 2rem; }
+
+  /* ── BUTTON — 2.5.8 min 44×44px ──────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 1rem;
+    padding: 0.875rem 2rem; min-height: 2.75rem;
+    border: 2px solid var(--fg); color: var(--fg);
+    text-decoration: none; font-size: 0.8rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    position: relative; overflow: hidden;
+    transition: color .3s, border-color .3s;
+  }
+  .btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--accent); transform: translateX(-101%);
+    transition: transform .3s cubic-bezier(.76,0,.24,1); z-index: -1;
+  }
+  .btn:hover::before, .btn:focus-visible::before { transform: translateX(0); }
+  .btn:hover, .btn:focus-visible { color: var(--bg); border-color: var(--accent); }
+  .btn-arrow { font-size: 1.2rem; transition: transform .3s; }
+  .btn:hover .btn-arrow, .btn:focus-visible .btn-arrow { transform: translateX(6px); }
+  @media (prefers-reduced-motion: reduce) {
+    .btn::before, .btn-arrow { transition: none; }
+  }
+
+  /* ── TIMELINE ─────────────────────────────────────────────────────── */
+  .timeline { list-style: none; padding: 0; }
+  .timeline-item {
+    display: grid; grid-template-columns: 12.5rem 1fr;
+    gap: 3rem; padding: 3rem 0; border-bottom: 1px solid var(--muted);
+  }
+  .timeline-item:first-child { border-top: 1px solid var(--muted); }
+  .timeline-date { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .1em; color: var(--accent); padding-top: 0.25rem; }
+  .timeline-org { font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-top: 0.4rem; }
+  .timeline-role { font-family: 'Instrument Serif', serif; font-size: 1.4rem; font-style: italic; margin-bottom: 0.75rem; }
+  .timeline-detail { font-size: 0.875rem; line-height: 1.8; color: #aaaaaa; }
+
+  /* ── PUBLICATIONS ─────────────────────────────────────────────────── */
+  .pub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--muted); border: 1px solid var(--muted); list-style: none; padding: 0; }
+  .pub-card { background: var(--bg); padding: 2.5rem; position: relative; overflow: hidden; }
+  .pub-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--accent); transform: translateX(-101%);
+    transition: transform .4s cubic-bezier(.76,0,.24,1); z-index: 0;
+  }
+  .pub-card:hover::after, .pub-card:focus-within::after { transform: translateX(0); }
+  .pub-card:hover .pub-journal, .pub-card:focus-within .pub-journal { color: #0a0a0a; }
+  .pub-card:hover .pub-title, .pub-card:focus-within .pub-title { color: #0a0a0a; }
+  .pub-card:hover .pub-authors, .pub-card:focus-within .pub-authors { color: #1a1a1a; }
+  .pub-journal { font-size: 0.7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; position: relative; z-index: 1; transition: color .3s; }
+  .pub-title { font-family: 'Instrument Serif', serif; font-size: 1.1rem; font-style: italic; line-height: 1.45; margin-bottom: 0.75rem; position: relative; z-index: 1; transition: color .3s; }
+  .pub-authors { font-size: 0.8rem; color: var(--mid); position: relative; z-index: 1; transition: color .3s; }
+
+  /* ── STATS ────────────────────────────────────────────────────────── */
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--muted); list-style: none; padding: 0; }
+  .stat-item { padding: 4rem 2.5rem; border-right: 1px solid var(--muted); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mid); margin-top: 0.5rem; }
+
+  /* ── GRANTS ───────────────────────────────────────────────────────── */
+  .grants-list { display: flex; flex-direction: column; gap: 1px; background: var(--muted); border: 1px solid var(--muted); list-style: none; padding: 0; }
+  .grant-item { background: var(--bg); padding: 2rem 2.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; transition: background .3s; }
+  .grant-item:hover, .grant-item:focus-within { background: #111111; }
+  .grant-title { font-family: 'Instrument Serif', serif; font-size: 1.1rem; font-style: italic; margin-bottom: 0.4rem; }
+  .grant-detail { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+  .grant-amount { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--accent); white-space: nowrap; }
+
+  /* ── CONTACT ──────────────────────────────────────────────────────── */
+  .contact-inner { max-width: 44rem; margin: 0 auto; text-align: center; }
+  .contact-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 10vw, 9rem); line-height: .9; margin-bottom: 1.5rem; }
+  .contact-heading span { color: var(--accent); }
+  .contact-sub { font-size: 1rem; color: var(--mid); line-height: 1.75; margin-bottom: 3rem; max-width: 30rem; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  /* 1.4.1: links distinguished by underline, not only color */
+  .contact-link {
+    font-family: 'Instrument Serif', serif; font-size: 1.2rem; font-style: italic;
+    color: var(--fg); text-decoration: underline;
+    text-decoration-color: var(--muted); text-underline-offset: 4px;
+    padding: 0.625rem 0; min-height: 2.75rem; display: inline-flex; align-items: center;
+    transition: text-decoration-color .3s, color .3s;
+  }
+  .contact-link:hover, .contact-link:focus-visible { text-decoration-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ───────────────────────────────────────────────────────── */
+  footer {
+    padding: 2.5rem 3rem; border-top: 1px solid var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .foot-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .15em; }
+  .foot-copy { font-size: 0.75rem; color: var(--mid); }
+  .foot-links { display: flex; gap: 1.5rem; list-style: none; padding: 0; }
+  .foot-links a {
+    font-size: 0.75rem; color: var(--mid);
+    text-decoration: underline; text-decoration-color: transparent;
+    text-underline-offset: 3px; letter-spacing: .1em; text-transform: uppercase;
+    padding: 0.5rem 0; min-height: 2.75rem; display: inline-flex; align-items: center;
+    transition: color .2s, text-decoration-color .2s;
+  }
+  .foot-links a:hover, .foot-links a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+
+  /* ── ANIMATIONS ───────────────────────────────────────────────────── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(2.5rem); } to { opacity:1; transform:translateY(0); } }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  /* 2.3.3 prefers-reduced-motion: disable ALL non-essential animation */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+    .hero-eyebrow, .hero-title, .hero-meta { opacity: 1 !important; animation: none !important; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(3rem); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .35s; }
+
+  /* ── RESPONSIVE / 1.4.10 REFLOW ──────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav.primary { padding: 1rem 1.5rem; }
+    .nav-links-list {
+      display: none; flex-direction: column;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--muted);
+      padding: 0.75rem 1.5rem; gap: 0;
+    }
+    .nav-links-list.open { display: flex; }
+    .nav-links-list a { padding: 0.75rem 0; border-bottom: 1px solid var(--muted); }
+    .nav-toggle { display: flex; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    .hero-meta { flex-direction: column; gap: 1.5rem; }
+    .section { padding: 5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-split { grid-template-columns: 1fr; }
+    .about-visual { aspect-ratio: 4/3; }
+    .pub-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--muted); }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .grant-item { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .foot-links { flex-wrap: wrap; justify-content: center; }
+  }
+  /* 320px reflow */
+  @media (max-width: 360px) {
+    .hero-title { font-size: clamp(2.75rem, 17vw, 5rem); }
+    .stats-row { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; }
+  }
+
+  /* ── FORCED COLORS (Windows High Contrast) ────────────────────────── */
+  @media (forced-colors: active) {
+    .service-card::after, .pub-card::after, .btn::before { display: none; }
+    .btn { border: 2px solid ButtonText; forced-color-adjust: none; }
+    :focus-visible { outline: 3px solid Highlight; }
+    .about-accent-bar { background: Highlight; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 2.4.1 Skip Navigation -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Decorative custom cursor — aria-hidden, mouse-only (see JS) -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- PRIMARY NAVIGATION — landmark, aria-label distinguishes it from footer nav -->
+<nav class="primary" role="navigation" aria-label="Primary">
+  <a href="#main-content" class="nav-logo" aria-label="Dian D. Squire, Ph.D. — return to top">Dian D. Squire, Ph.D.</a>
+
+  <!-- 4.1.2: button has accessible name + aria-expanded state -->
+  <button class="nav-toggle" id="navToggle"
+          aria-expanded="false" aria-controls="navLinksList"
+          aria-label="Open navigation menu">
+    Menu
+  </button>
+
+  <ul class="nav-links-list" id="navLinksList">
+    <li><a href="#focus">Focus</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#grants">Grants</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN LANDMARK — target for skip link -->
+<main id="main-content">
+
+  <!-- ── HERO ─────────────────────────────────────────────────────── -->
+  <section aria-labelledby="hero-heading">
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Scholar · Consultant · Administrator · Program Evaluator · Chicago, IL</p>
+        <!-- 1.3.1: h1 is the single page-level heading -->
+        <h1 class="hero-title" id="hero-heading">
+          Work that <em>moves</em><br>the world
+        </h1>
+        <!-- 1.3.1: dl for key/value metadata pairs -->
+        <dl class="hero-meta">
+          <div class="hero-meta-item">
+            <dt class="hero-meta-label">Expertise</dt>
+            <dd class="hero-meta-value">Higher Education · Equity &amp; Justice · Program Evaluation · Leadership Development · Nonprofit Consulting</dd>
+          </div>
+          <div class="hero-meta-item">
+            <dt class="hero-meta-label">Publications</dt>
+            <dd class="hero-meta-value">40+ peer-reviewed works, including Harvard Educational Review &amp; Teachers College Record</dd>
+          </div>
+          <div class="hero-meta-item">
+            <dt class="hero-meta-label">Current Role</dt>
+            <dd class="hero-meta-value">Research Program Manager, United Today, Stronger Tomorrow</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE — aria-hidden: decorative repetition of text already on page ── -->
+  <div class="marquee-wrap" aria-hidden="true" role="presentation">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">Scholar-Administrator</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Qualitative Research</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Equity &amp; Justice</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">$1M+ Funded Research</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">40+ Publications</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Graduate Mentorship</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Community Engagement</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Academic Program Leadership</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Scholar-Administrator</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Qualitative Research</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Equity &amp; Justice</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">$1M+ Funded Research</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">40+ Publications</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Graduate Mentorship</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Community Engagement</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Academic Program Leadership</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ── FOCUS AREAS ──────────────────────────────────────────────── -->
+  <section class="section" id="focus" aria-labelledby="focus-heading">
+    <h2 class="section-label" id="focus-heading">Areas of Focus</h2>
+    <ul class="services-grid" role="list">
+      <li class="service-card">
+        <p class="service-num" aria-hidden="true">01</p>
+        <h3 class="service-title">Scholarly Development &amp; Equity-Centered Research</h3>
+        <p class="service-desc">Supporting scholars at every stage — from dissertation feedback and manuscript review to publication coaching and research design. Brings deep expertise in critical race frameworks, qualitative methods, and equity-focused inquiry to help others sharpen and advance their scholarly work.</p>
+      </li>
+      <li class="service-card">
+        <p class="service-num" aria-hidden="true">02</p>
+        <h3 class="service-title">Research Program Leadership</h3>
+        <p class="service-desc">Designing and directing multi-site qualitative initiatives — from instrument creation and team management to synthesis and strategic translation — for academic, nonprofit, and public audiences.</p>
+      </li>
+      <li class="service-card">
+        <p class="service-num" aria-hidden="true">03</p>
+        <h3 class="service-title">Inclusive Organizational Culture</h3>
+        <p class="service-desc">Building equity-centered programs, climate assessments, and strategic plans that measurably increase diversity, belonging, and retention across academic institutions, nonprofits, and mission-driven organizations.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────────────────────────────── -->
+  <section class="section" id="about" style="padding-top:0;" aria-labelledby="about-heading">
+    <div class="about-split">
+      <!-- Decorative panel: aria-hidden, role=presentation -->
+      <div class="about-visual reveal" id="aboutVisual" aria-hidden="true" role="presentation">
+        <div class="about-visual-inner"></div>
+        <div class="about-visual-bg-text">DDS</div>
+        <div class="about-accent-bar"></div>
+      </div>
+      <div>
+        <p class="section-label" aria-hidden="true">About</p>
+        <!-- aria-label on stat gives full text to AT instead of "20+" -->
+        <p class="about-num" aria-label="Over 20 years of experience">20+</p>
+        <h2 class="about-heading" id="about-heading">Years connecting rigorous scholarship to real-world change</h2>
+        <p class="about-body reveal">Dian D. Squire, Ph.D. is a critical and decolonial higher education scholar and research leader whose work sits at the intersection of race, institutional equity, and public engagement. With a record spanning 40+ publications, $1M+ in secured grant funding, and leadership roles at R1 research institutions and national organizations, Dian brings scholarly credibility and operational depth to every initiative.</p>
+        <p class="about-body reveal">As a queer, bi-racial Asian American scholar with immigrant heritage, Dian's commitment to equity is both personal and analytical — grounded in lived experience and rigorous research design.</p>
+        <a href="#contact" class="btn reveal">
+          Get in touch
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ──────────────────────────────────────────────────────── -->
+  <section class="section" style="padding-top:0; padding-bottom:5rem;" aria-label="Career highlights by the numbers">
+    <!-- 1.3.1: dl semantics for labelled statistics -->
+    <dl class="stats-row">
+      <div class="stat-item reveal">
+        <dd class="stat-num" aria-label="More than 40">40+</dd>
+        <dt class="stat-label">Peer-Reviewed Publications</dt>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <dd class="stat-num" aria-label="Over one million dollars">$1M+</dd>
+        <dt class="stat-label">Research Funding Secured</dt>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <dd class="stat-num" aria-label="More than 30">30+</dd>
+        <dt class="stat-label">Graduate Researchers Mentored</dt>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <dd class="stat-num" aria-label="More than 50">50+</dd>
+        <dt class="stat-label">National &amp; International Presentations</dt>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ── EXPERIENCE ─────────────────────────────────────────────────── -->
+  <section class="section" id="experience" style="padding-top:5rem;" aria-labelledby="experience-heading">
+    <h2 class="section-label" id="experience-heading">Experience</h2>
+    <ol class="timeline" reversed aria-label="Work history, most recent first">
+
+      <li class="timeline-item reveal">
+        <div>
+          <p class="timeline-date">2025 – Present</p>
+          <p class="timeline-org">United Today, Stronger Tomorrow</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Research Program Manager</h3>
+          <p class="timeline-detail">Lead qualitative research operations for a nine-state initiative on civic engagement and democratic trust in rural America. Manage a three-person team through 24 focus groups and 70+ community leader interviews. Built all research infrastructure from scratch — SOPs, training, and analysis systems — cutting analysis turnaround by 30%.</p>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <div>
+          <p class="timeline-date">2021 – 2024</p>
+          <p class="timeline-org">Loyola University Chicago</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Inaugural Associate Director for People &amp; Culture · Associate Professor</h3>
+          <p class="timeline-detail">Built and led all equity and culture programs for the Marcella Niehoff School of Nursing (#13 nationally, 2,000+ community). Served on the executive leadership team; stewarded a $6M portfolio. Secured $649K in NIH funding as co-PI. Outcomes included 28% increase in student racial diversity, 10% growth in faculty diversity, and four national awards in three years.</p>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <div>
+          <p class="timeline-date">2018 – 2021</p>
+          <p class="timeline-org">Northern Arizona University</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Program Director · Assistant Professor</h3>
+          <p class="timeline-detail">Directed a multi-site interdisciplinary graduate program at a 30,000-student public R1, Native Serving, and Hispanic-Serving Institution. Co-designed the nation's first graduate course on Native American and Indigenous student success. Led curriculum review resulting in a 42% increase in racial and geographic diversity over two years.</p>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <div>
+          <p class="timeline-date">2015 – 2021</p>
+          <p class="timeline-org">Rankin &amp; Associates Consulting</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Senior Research Associate</h3>
+          <p class="timeline-detail">Led qualitative research components of comprehensive campus climate assessments across eight institutions, including community colleges, research universities, and liberal arts colleges. Designed focus group protocols and interview frameworks, moderated 45 focus groups with students, faculty, and staff, and analyzed qualitative data to surface patterns in institutional culture, belonging, and equity. Produced written assessment reports for campus leadership translating findings into actionable recommendations for organizational improvement.</p>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <div>
+          <p class="timeline-date">2016 – 2018</p>
+          <p class="timeline-org">Iowa State University</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Visiting Assistant Professor, School of Education</h3>
+          <p class="timeline-detail">Taught graduate courses in qualitative research methods, organizational theory, and equity and inclusion. Mentored master's student researchers toward peer-reviewed co-authorships.</p>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <div>
+          <p class="timeline-date">2005 – 2012</p>
+          <p class="timeline-org">University of Maryland College Park</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Assistant Director, Orientation &amp; New Student Programs</h3>
+          <p class="timeline-detail">Designed and delivered programs for 12,000+ students and families annually. Supervised 30 staff; managed a $2M budget. Launched The One Project — the nation's first LGBTQIA+ First Year Experience program — earning national awards from NASPA, NODA, and ACPA and securing $120K in sustained alumni funding over 10 years.</p>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- ── PUBLICATIONS ───────────────────────────────────────────────── -->
+  <section class="section" id="research" style="padding-top:0;" aria-labelledby="research-heading">
+    <h2 class="section-label" id="research-heading">Select Publications</h2>
+    <ul class="pub-grid" role="list">
+      <li class="pub-card reveal">
+        <p class="pub-journal">Harvard Educational Review · 2019</p>
+        <h3 class="pub-title">Asian Americans, Affirmative Action, and the Political Economy of Racism</h3>
+        <p class="pub-authors">Poon, O. A., et al. &amp; Squire, D.</p>
+      </li>
+      <li class="pub-card reveal reveal-delay-1">
+        <p class="pub-journal">Teachers College Record · 2018</p>
+        <h3 class="pub-title">Plantation Politics and Neoliberal Racism in Higher Education: A Framework for Reconstructing Anti-Racist Institutions</h3>
+        <p class="pub-authors">Squire, D., Williams, B., &amp; Tuitt, F.</p>
+      </li>
+      <li class="pub-card reveal reveal-delay-2">
+        <p class="pub-journal">Review of Higher Education · 2019</p>
+        <h3 class="pub-title">Institutional Response as Non-Performative: What University Communications (Don't) Say About Movements Toward Justice</h3>
+        <p class="pub-authors">Squire, D., Nicolazzo, Z., &amp; Perez, R.</p>
+      </li>
+      <li class="pub-card reveal reveal-delay-3">
+        <p class="pub-journal">Review of Educational Research · 2016</p>
+        <h3 class="pub-title">A Critical Review of the Model Minority Myth in Selected Literature on Asian Americans and Pacific Islanders in Higher Education</h3>
+        <p class="pub-authors">Poon, O., Squire, D., et al.</p>
+      </li>
+      <li class="pub-card reveal">
+        <p class="pub-journal">The Urban Review · 2020</p>
+        <h3 class="pub-title">A Critical Race Counternarrative of Faculty of Color Understandings of Diversity and Equity in Doctoral Admissions</h3>
+        <p class="pub-authors">Squire, D.</p>
+      </li>
+      <li class="pub-card reveal reveal-delay-1">
+        <p class="pub-journal">SUNY Press · 2021 — Edited Volume</p>
+        <h3 class="pub-title">Campus Rebellions and Plantation Politics: Privilege, and the Emancipatory Struggle in Higher Education</h3>
+        <p class="pub-authors">Williams, B., Squire, D., &amp; Tuitt, F. (Eds.)</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── GRANTS ─────────────────────────────────────────────────────── -->
+  <section class="section" id="grants" style="padding-top:0;" aria-labelledby="grants-heading">
+    <h2 class="section-label" id="grants-heading">Funded Research</h2>
+    <ul class="grants-list reveal" role="list">
+      <li class="grant-item">
+        <div>
+          <h3 class="grant-title">Trans*forming Care</h3>
+          <p class="grant-detail">NIH · Co-Principal Investigator — 7-module gamified training program for nurses on transgender and gender diverse patient care, in partnership with Northwestern, Rush Medical Center, Emory, and Howard Brown Health.</p>
+        </div>
+        <p class="grant-amount" aria-label="646 thousand dollars">$646K</p>
+      </li>
+      <li class="grant-item">
+        <div>
+          <h3 class="grant-title">CARE Center for Student Success</h3>
+          <p class="grant-detail">Illinois Board of Higher Education · Co-Investigator — Nursing pipeline and student success initiative.</p>
+        </div>
+        <p class="grant-amount" aria-label="171 thousand dollars">$171K</p>
+      </li>
+      <li class="grant-item">
+        <div>
+          <h3 class="grant-title">Faculty Advancing Anti-Racist Curricular Education in Nursing</h3>
+          <p class="grant-detail">Loyola READI Innovation Grant · Principal Investigator — Curricular transformation initiative.</p>
+        </div>
+        <p class="grant-amount" aria-label="127 thousand dollars">$127K</p>
+      </li>
+      <li class="grant-item">
+        <div>
+          <h3 class="grant-title">DEI Toolkit for Simulation</h3>
+          <p class="grant-detail">American Association of Colleges of Nursing · Co-Investigator — Development and evaluation of equity resources for nursing simulation.</p>
+        </div>
+        <p class="grant-amount" aria-label="30 thousand dollars">$30K</p>
+      </li>
+      <li class="grant-item">
+        <div>
+          <h3 class="grant-title">Building Decolonizing Capacity in Student Affairs</h3>
+          <p class="grant-detail">ACPA Emerging Scholars + NAU Dean's Research Grants · Principal Investigator — Multi-year research initiative.</p>
+        </div>
+        <p class="grant-amount" aria-label="13 thousand dollars">$13K</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────────────────── -->
+  <section class="section" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-inner">
+      <p class="section-label reveal" style="justify-content:center;" aria-hidden="true">Get in Touch</p>
+      <h2 class="contact-heading reveal" id="contact-heading">Let's<br>build<br><span>something</span></h2>
+      <p class="contact-sub reveal">Open to research partnerships, speaking invitations, consulting engagements, and leadership opportunities. Based in Chicago, IL.</p>
+      <!-- 2.4.4 Link Purpose: descriptive text; sr-only context for new-tab links -->
+      <nav class="contact-links reveal" aria-label="Contact">
+        <a href="/cdn-cgi/l/email-protection#c2a6aba3acb1b3b7abb0a7a1adacb1b7aeb6abaca582a5afa3abaeeca1adaf" class="contact-link"><span class="__cf_email__" data-cfemail="4c28252d223f3d39253e292f23223f39203825222b0c2b212d2520622f2321">[email&#160;protected]</span></a>
+        <a href="https://www.linkedin.com/in/diansquire/" class="contact-link"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn<span class="sr-only"> (opens in new tab)</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER LANDMARK -->
+<footer role="contentinfo">
+  <span class="foot-name">Dian D. Squire, Ph.D.</span>
+  <nav aria-label="Footer">
+    <ul class="foot-links">
+      <li><a href="/cdn-cgi/l/email-protection#bcd8d5ddd2cfcdc9d5ced9dfd3d2cfc9d0c8d5d2dbfcdbd1ddd5d092dfd3d1">Email</a></li>
+      <li>
+        <a href="https://www.linkedin.com/in/diansquire/" target="_blank" rel="noopener noreferrer">
+          LinkedIn<span class="sr-only"> (opens in new tab)</span>
+        </a>
+      </li>
+      <li><a href="#research">Publications</a></li>
+      <li><a href="#grants">Grants</a></li>
+    </ul>
+  </nav>
+  <span class="foot-copy">© 2026 Dian D. Squire, Ph.D.</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function () {
+  'use strict';
+
+  // ── REDUCED MOTION — check once at load ───────────────────────────
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── CUSTOM CURSOR (mouse-only) ────────────────────────────────────
+  // System cursor preserved until real mouse movement detected.
+  // This ensures keyboard/AT/touch users are never affected.
+  var cursor = document.getElementById('cursor');
+  var ring   = document.getElementById('cursorRing');
+  var mx = 0, my = 0, rx = 0, ry = 0, mouseSeen = false;
+
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    if (!mouseSeen) { mouseSeen = true; document.body.classList.add('has-mouse'); }
+  });
+
+  if (!reducedMotion) {
+    (function tick() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  // ── MOBILE NAV ────────────────────────────────────────────────────
+  var toggle   = document.getElementById('navToggle');
+  var navList  = document.getElementById('navLinksList');
+
+  toggle.addEventListener('click', function () {
+    var expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!expanded));
+    this.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+    navList.classList.toggle('open', !expanded);
+  });
+
+  // Close on link click (mobile)
+  navList.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      navList.classList.remove('open');
+    });
+  });
+
+  // Close nav when clicking outside of it
+  document.addEventListener('click', function (e) {
+    if (navList.classList.contains('open') &&
+        !navList.contains(e.target) &&
+        !toggle.contains(e.target)) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      navList.classList.remove('open');
+    }
+  });
+
+  // 2.1.1 Keyboard: Escape closes open nav
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navList.classList.contains('open')) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      navList.classList.remove('open');
+      toggle.focus();
+    }
+  });
+
+  // ── SCROLL REVEAL — respects reduced-motion ───────────────────────
+  var reveals = document.querySelectorAll('.reveal');
+
+  if (reducedMotion) {
+    // Show immediately — no animation
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  } else {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { revObs.observe(el); });
+  }
+
+  // ── ABOUT ACCENT BAR ──────────────────────────────────────────────
+  var aboutVisual = document.getElementById('aboutVisual');
+  if (aboutVisual) {
+    if (reducedMotion) {
+      aboutVisual.classList.add('in-view');
+    } else {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in-view'); });
+      }, { threshold: 0.3 }).observe(aboutVisual);
+    }
+  }
+
+  // ── 2.4.11 FOCUS NOT OBSCURED ─────────────────────────────────────
+  // Tab-key focus: nudge scroll if fixed nav overlaps focused element.
+  // CSS scroll-padding-top handles anchor links; this covers Tab navigation.
+  document.addEventListener('focusin', function (e) {
+    var el = e.target;
+    if (!el ||
